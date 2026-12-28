@@ -18231,7 +18231,7 @@ function run(){
 }
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
 const links=[...document.querySelectorAll('nav li[data-topic] > a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!q.value)links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);a.parentElement.classList.toggle('open',on);if(on)a.scrollIntoView({block:'nearest'})})}),{rootMargin:'0px 0px -70% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!q.value)links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);a.parentElement.classList.toggle('open',on);if(on){const n=a.closest('nav');if(n&&n.scrollHeight>n.clientHeight+1&&getComputedStyle(n).overflowY!='visible')n.scrollTop+=a.getBoundingClientRect().top-n.getBoundingClientRect().top-n.clientHeight/2}})}),{rootMargin:'0px 0px -70% 0px'});
 secs.forEach(s=>io.observe(s.el));
 const topBtn=document.getElementById('top');topBtn.onclick=()=>scrollTo({top:0});
 addEventListener('scroll',()=>{topBtn.hidden=scrollY<800},{passive:true});

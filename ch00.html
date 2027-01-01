@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuồng Phong Hội · 0. Insight đáng giá nhất: 15 điều cả server nói đi nói lại</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* Hallmark · custom (by request: nền sáng, đỏ Pantone 186 C + navy 289 C) · genre editorial · scope app (reader) · signature: mục lục dính + lọc tìm theo chủ đề */
+/* critique: trang đọc dài, một cột chữ 68ch, chỉ một màu nhấn đồng cho link và vị trí đang đọc */
+:root{
+  /* Pantone: 186 C (đỏ) + 289 C (xanh navy) trên nền trắng ngà; phối bổ trợ đỏ - navy */
+  --bg:#faf8f4; --surface:#fffdfa; --line:#e4dfd6; --ink:#0c2340; --muted:#5b6475;
+  --accent:#c8102e; --accent-ink:#ffffff; --mark:#f8d7dc; --head:#0c2340; --tint:#f1eee8; --hl:#fde68a; --hl-strong:#facc15; --quote-bg:#eef2f8; --note-bg:#fdf0f2; --shadow:#0c2340;
+  --font:"Be Vietnam Pro",system-ui,sans-serif; --mono:ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7}
+a{color:var(--accent);text-underline-offset:3px}
+a:active{opacity:.7}
+.search input:disabled{opacity:.5;cursor:not-allowed}
+a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);padding:40px 0 28px}
+header .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(34px,5vw,52px);line-height:1.1;font-weight:700;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.meta{color:var(--muted);font-size:15px;margin:8px 0 0}
+.search{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
+.search input{width:min(320px,80vw);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font:inherit;font-size:16px}
+.search input:hover{border-color:var(--muted)}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;padding-top:36px;padding-bottom:96px}
+nav{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:15px}
+nav p{color:var(--muted);margin:0 0 12px;font-size:14px}
+nav ol{list-style:none;margin:0;padding:0}
+nav li{margin:2px 0}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:4px 12px;border-left:2px solid var(--line);opacity:.85}
+nav a:hover{opacity:1;border-left-color:var(--muted)}
+nav a.on{border-left-color:var(--accent);color:var(--accent);opacity:1}
+nav .grp{margin:0 0 14px}
+.card.chot{background:#fff8e1;border-color:var(--accent);box-shadow:6px 6px 0 var(--accent)}
+.card.chot .tag{background:var(--accent);color:#fff;border-color:var(--accent)}
+nav li.sub{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:12px 0 4px;padding-left:2px}
+.subhead{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:6px;margin:44px 0 18px}
+nav .grp>a{border-left:0;padding:6px 0 4px;font-weight:700;color:var(--head);opacity:1;line-height:1.35}
+nav .gno{display:block;font-size:13px;font-weight:500;color:var(--accent)}
+nav ol ol a{font-size:14px}
+nav ol ol ol{display:none}
+nav li.open>ol{display:block}
+nav ol ol ol a{padding-left:24px;font-size:13px;color:var(--muted)}
+.group{margin:0 0 56px}
+.ghead{background:var(--head);color:var(--accent-ink);padding:20px 24px;margin:0 0 32px;box-shadow:6px 6px 0 var(--accent);scroll-margin-top:20px}
+.ghead .gno{display:block;font-size:14px;opacity:.8}
+.gtitle{margin:4px 0 0;font-size:clamp(24px,3.2vw,32px);line-height:1.25;font-weight:700;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+main{max-width:68ch;min-width:0}
+.topic{padding-bottom:28px;margin-bottom:40px;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.topic:last-of-type{border-bottom:0}
+h2{font-size:30px;line-height:1.25;margin:0 0 16px;color:var(--accent);font-weight:700;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h3{font-size:21px;color:var(--head);margin:4px 0 12px;font-weight:600;scroll-margin-top:20px}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:600}
+code{font-family:var(--mono);font-size:.9em;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto}
+pre code{border:0;padding:0}
+blockquote{margin:16px 0;padding:14px 20px;border:2px dashed var(--head);border-radius:4px;background:var(--quote-bg);color:var(--ink);font-style:italic}
+blockquote p{margin:4px 0}
+.card{position:relative;background:var(--surface);border:2px solid var(--head);box-shadow:6px 6px 0 var(--shadow);padding:28px 24px 16px;margin:40px 0 28px}
+.tag{position:absolute;top:-14px;left:20px;background:var(--surface);border:2px solid var(--head);padding:0 10px;font-size:13px;color:var(--head)}
+.note{list-style:none;margin:12px 0 12px -20px;padding:10px 16px;border-left:4px solid var(--accent);background:var(--note-bg);border-radius:0 4px 4px 0}
+p.note{margin-left:0}
+.src{color:var(--muted);font-size:15px;border-left:3px solid var(--line);padding-left:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl{overflow-x:auto;border:2px solid var(--head);box-shadow:4px 4px 0 var(--shadow);margin:16px 0}
+tbody tr:nth-child(even){background:var(--tint)}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{color:var(--accent-ink);background:var(--head);font-weight:600}
+mark{background:var(--mark);color:var(--ink);border-radius:2px}
+/* highlight: đậm = bút dạ vàng; đậm có số = đỏ; ==chữ== = nền vàng đậm; công thức = khung navy */
+strong{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 1px}
+strong.num{color:var(--accent);font-weight:700}
+th strong,.ghead strong{background:none}
+main mark{background:var(--hl-strong);padding:1px 3px;font-weight:600}
+.formula{background:var(--head);color:#fff;font-weight:600;padding:12px 18px;border-radius:4px;border-left:6px solid var(--accent);font-size:17.5px}
+strong.f{background:var(--quote-bg);color:var(--head);padding:2px 8px;border-left:4px solid var(--accent);border-radius:2px}
+.card .tag{font-weight:600}
+.card.k-bad{border-color:var(--accent);box-shadow:6px 6px 0 var(--accent)}
+.card.k-bad .tag{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card.k-check{background:var(--note-bg);box-shadow:none;border-style:dashed}
+.card.k-check .tag{background:var(--note-bg)}
+.card.k-formula .tag,.card.k-bench .tag{background:var(--head);color:#fff}
+.card.k-ex .tag{background:var(--hl)}
+.card.k-rule .tag{background:var(--hl-strong)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin:10px 0 0}
+.legend strong,.legend mark{font-weight:600}
+.go{display:inline-block;margin:2px 6px 2px 0;padding:3px 10px;border:1px solid var(--accent);border-radius:999px;text-decoration:none;font-size:15px;background:var(--surface)}
+.go small{color:var(--muted);margin-right:4px}
+.go:hover small{color:#fff}
+.go:hover{background:var(--accent);color:#fff}
+.meta b{color:var(--ink)}
+.empty,.none{color:var(--muted)}
+[hidden]{display:none!important}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:24px}nav{position:static;max-height:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* thêm cho trang CPH: ảnh lazy + phóng to, nút lên đầu, link tin gốc, chương CẢNH BÁO tông hổ phách - đen */
+main img{display:block;max-width:100%;height:auto;max-height:460px;margin:10px 0;border:2px solid var(--head);box-shadow:4px 4px 0 var(--line);background:var(--tint);cursor:zoom-in}
+main li:has(> img){list-style:none;margin-left:-20px}
+.og{white-space:nowrap;font-size:14px}
+blockquote{font-style:normal}
+blockquote p{margin:6px 0;padding-left:0}
+.card.k-ad{border-style:dashed;box-shadow:4px 4px 0 var(--line)}
+.card.k-ad .tag{background:var(--tint);border-style:dashed}
+.intro .card:first-child{margin-top:0}
+nav li.warn>a,nav li.warn .gno{color:#9a3412}
+.group.warn{--accent:#b45309;--head:#1c1917;--shadow:#f59e0b;--quote-bg:#fff7e6;--note-bg:#fff1d6;--mark:#fde68a;background:#fffaf0;padding:0 18px 8px;outline:3px solid #f59e0b;outline-offset:0}
+.group.warn .ghead{background:repeating-linear-gradient(-45deg,#1c1917 0 22px,#f59e0b 22px 44px);box-shadow:none;margin:0 -18px 32px;padding:24px}
+.group.warn .ghead .gtitle,.group.warn .ghead .gno{background:#1c1917;color:#fde68a;display:inline-block;padding:4px 12px;opacity:1}
+.group.warn .card.k-bad{border-color:#1c1917;box-shadow:6px 6px 0 #f59e0b}
+.group.warn .card.k-bad .tag{background:#f59e0b;color:#1c1917;border-color:#1c1917}
+.group.warn h2{color:#9a3412}
+#top{position:fixed;right:22px;bottom:22px;z-index:20;background:var(--head);color:#fff;border:2px solid var(--head);box-shadow:4px 4px 0 var(--accent);padding:10px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#top:hover{background:var(--accent);border-color:var(--accent)}
+#top:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+dialog#zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog#zoom::backdrop{background:rgba(12,35,64,.85)}
+dialog#zoom img{display:block;max-width:96vw;max-height:90vh;cursor:zoom-out;background:#fff}
+dialog#zoom p{color:#fff;margin:8px 0 0;font-size:14px;text-align:center}
+.glead{margin:0 0 32px;font-size:16px}
+@media (max-width:860px){nav{max-height:60vh;overflow:auto;border:2px solid var(--line);padding:10px}body{font-size:17px}h1{font-size:30px}}
+main code{overflow-wrap:anywhere}
+main .glead ol a{text-decoration:none}main .glead ol a:hover{text-decoration:underline}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0 16px}
+.gal img{height:130px;width:100%;object-fit:cover;margin:0;max-height:none;border-width:1px;box-shadow:none}
+.chnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 24px;font-size:15px}
+.chnav a{border:2px solid var(--head);padding:8px 12px;text-decoration:none;font-weight:600;max-width:100%}
+.chnav a:hover{background:var(--head);color:#fff}
+.kl{background:var(--note-bg,#eef4ff);border-left:4px solid var(--accent);padding:10px 14px;margin:12px 0}
+.ad{border:2px dashed var(--line);padding:4px 14px;margin:14px 0}
+.ad>p:first-child{margin-top:8px}
+details.src{margin:12px 0 0;font-size:13px;color:var(--muted)}
+details.src summary{cursor:pointer;font-weight:600;width:max-content}
+details.src small{display:block;font-size:13px;line-height:1.6;margin-top:6px;overflow-wrap:anywhere}
+details.src a{color:inherit}
+.count{color:var(--muted);font-size:14px;margin:6px 0 0;min-height:1.4em}
+</style><style>main table{display:block;overflow-x:auto;max-width:100%}.chnav{flex-wrap:wrap}main{overflow-wrap:anywhere}</style></head><body>
+<header><div class="wrap"><div><h1>Cuồng Phong Hội · 0. Insight đáng giá nhất: 15 điều cả server nói đi nói lại</h1><p class="meta">Tổng hợp kiến thức Discord CPH (bản 6): #revisit-cph, #cph-forum và kênh hỏi đáp · <b>20 mục, 0 ảnh</b></p>
+<p class="legend"><span><strong class="num">Con số</strong> màu đỏ</span><span>Thẻ đỏ = cảnh báo/rủi ro</span><span>Bấm tên bài nổi bật để nhảy xuống toàn văn</span><span>Bấm ảnh để phóng to · link Discord/Facebook mở tab mới</span></p></div>
+<label class="search">Tìm và lọc mục (phím /)<input id="q" type="search" placeholder="gõ từ khoá, không cần dấu" autocomplete="off"><span class="count" id="cnt"></span></label></div></header>
+<div class="wrap layout"><nav aria-label="Mục lục"><p>Mục lục</p><ol><li class="grp" data-group="chuong-0"><a href="#chuong-0"><span class="gno">Chương 0</span>Insight đáng giá nhất: 15 điều cả server nói đi nói lại</a><ol><li data-topic="0-nhóm-a-sản-phẩm-và-con-số"><a href="#0-nhóm-a-sản-phẩm-và-con-số">Nhóm A: Sản phẩm và con số</a><ol><li data-card="1-tỉ-lệ-thắng-rất-thấp-pod-là-chơi-số-lượng-và-phải-có-vốn-gồng"><a href="#1-tỉ-lệ-thắng-rất-thấp-pod-là-chơi-số-lượng-và-phải-có-vốn-gồng">1. Tỉ lệ thắng rất thấp: POD là chơi số lượng và phải có vốn gồng</a></li><li data-card="2-khung-lãi-lỗ-của-pod-chạy-ads-giá-bằng-253-lần-giá-vốn-ads-3540-lãi-ròng-1020"><a href="#2-khung-lãi-lỗ-của-pod-chạy-ads-giá-bằng-253-lần-giá-vốn-ads-3540-lãi-ròng-1020">2. Khung lãi lỗ của POD chạy ads: giá bằng 2,5–3 lần giá vốn, ads 35–40%, lãi ròng 10–20%</a></li><li data-card="3-số-của-công-cụ-luôn-lệch-đối-chiếu-bằng-nguồn-thứ-hai-trước-khi-tắt-hay-scale"><a href="#3-số-của-công-cụ-luôn-lệch-đối-chiếu-bằng-nguồn-thứ-hai-trước-khi-tắt-hay-scale">3. Số của công cụ luôn lệch: đối chiếu bằng nguồn thứ hai trước khi tắt hay scale</a></li></ol></li><li data-topic="0-nhóm-b-chạy-quảng-cáo"><a href="#0-nhóm-b-chạy-quảng-cáo">Nhóm B: Chạy quảng cáo</a><ol><li data-card="4-test-fb-ads-ngân-sách-nhỏ-quy-tắc-cắt-viết-sẵn-đánh-giá-theo-ngàytuần"><a href="#4-test-fb-ads-ngân-sách-nhỏ-quy-tắc-cắt-viết-sẵn-đánh-giá-theo-ngàytuần">4. Test FB ads: ngân sách nhỏ, quy tắc cắt viết sẵn, đánh giá theo ngày/tuần</a></li><li data-card="5-scale-fb-tăng-tối-đa-khoảng-20-mỗi-lần-từ-cuối-2023-chuyển-dần-sang-scale-ngan"><a href="#5-scale-fb-tăng-tối-đa-khoảng-20-mỗi-lần-từ-cuối-2023-chuyển-dần-sang-scale-ngan">5. Scale FB: tăng tối đa khoảng 20% mỗi lần; từ cuối 2023 chuyển dần sang scale ngang</a></li><li data-card="6-google-shoppingpmax-gồng-lỗ-13-tháng-đi-search-standard-pmax-luôn-nuôi-gmc-dự-"><a href="#6-google-shoppingpmax-gồng-lỗ-13-tháng-đi-search-standard-pmax-luôn-nuôi-gmc-dự-">6. Google Shopping/PMax: gồng lỗ 1–3 tháng, đi Search → Standard → PMax, luôn nuôi GMC dự phòng</a></li></ol></li><li data-topic="0-nhóm-c-tài-khoản-và-dòng-tiền"><a href="#0-nhóm-c-tài-khoản-và-dòng-tiền">Nhóm C: Tài khoản và dòng tiền</a><ol><li data-card="7-một-tài-khoản-một-ip-một-môi-trường-một-bank-cho-mọi-sàn"><a href="#7-một-tài-khoản-một-ip-một-môi-trường-một-bank-cho-mọi-sàn">7. &quot;Một tài khoản = một IP = một môi trường = một bank&quot; cho mọi sàn</a></li><li data-card="8-tài-nguyên-fb-thế-nào-cũng-chết-tách-bm-theo-vai-có-dự-phòng-đợi-hết-đợt-quét-"><a href="#8-tài-nguyên-fb-thế-nào-cũng-chết-tách-bm-theo-vai-có-dự-phòng-đợi-hết-đợt-quét-">8. Tài nguyên FB thế nào cũng chết: tách BM theo vai, có dự phòng, đợi hết đợt quét mới kháng</a></li><li data-card="9-cổng-thanh-toán-cần-cả-paypal-lẫn-cổng-thẻ-và-đừng-để-tiền-nằm-trong-cổng"><a href="#9-cổng-thanh-toán-cần-cả-paypal-lẫn-cổng-thẻ-và-đừng-để-tiền-nằm-trong-cổng">9. Cổng thanh toán: cần cả PayPal lẫn cổng thẻ, và đừng để tiền nằm trong cổng</a></li><li data-card="10-hàng-tm-ra-sale-nhanh-nhưng-là-canh-bạc-vào-cổng-thanh-toán"><a href="#10-hàng-tm-ra-sale-nhanh-nhưng-là-canh-bạc-vào-cổng-thanh-toán">10. Hàng TM ra sale nhanh nhưng là canh bạc vào cổng thanh toán</a></li></ol></li><li data-topic="0-nhóm-d-sàn-etsy-và-amazon"><a href="#0-nhóm-d-sàn-etsy-và-amazon">Nhóm D: Sàn Etsy và Amazon</a><ol><li data-card="11-etsy-đơn-có-ads-gần-hoà-vốn-lãi-nằm-ở-đơn-organic-digital-13-chạy-ads-gần-như"><a href="#11-etsy-đơn-có-ads-gần-hoà-vốn-lãi-nằm-ở-đơn-organic-digital-13-chạy-ads-gần-như">11. Etsy: đơn có ads gần hoà vốn, lãi nằm ở đơn organic; digital 1–3$ chạy ads gần như chắc lỗ</a></li><li data-card="12-tài-khoản-etsy-chết-nhiều-nhất-ở-sale-đầu-và-các-mốc-1020-sale"><a href="#12-tài-khoản-etsy-chết-nhiều-nhất-ở-sale-đầu-và-các-mốc-1020-sale">12. Tài khoản Etsy chết nhiều nhất ở sale đầu và các mốc 10–20 sale</a></li><li data-card="13-merch-by-amazon-20252026-deal-tự-động-cắt-lãi-giá-nền-từ-1699-giá-tài-khoản-t"><a href="#13-merch-by-amazon-20252026-deal-tự-động-cắt-lãi-giá-nền-từ-1699-giá-tài-khoản-t">13. Merch by Amazon 2025–2026: deal tự động cắt lãi, giá nền từ 16,99$, giá tài khoản tăng khoảng 5 lần</a></li></ol></li><li data-topic="0-nhóm-e-chiến-lược-và-rủi-ro"><a href="#0-nhóm-e-chiến-lược-và-rủi-ro">Nhóm E: Chiến lược và rủi ro</a><ol><li data-card="14-free-traffic-không-miễn-phí-36-tháng-mới-có-sale-cr-chỉ-012"><a href="#14-free-traffic-không-miễn-phí-36-tháng-mới-có-sale-cr-chỉ-012">14. &quot;Free traffic&quot; không miễn phí: 3–6 tháng mới có sale, CR chỉ 0,1–2%</a></li><li data-card="15-vốn-điểm-dừng-lỗ-và-lừa-đảo-viết-ra-trước-khi-chạy-giao-dịch-chỉ-qua-trung-gi"><a href="#15-vốn-điểm-dừng-lỗ-và-lừa-đảo-viết-ra-trước-khi-chạy-giao-dịch-chỉ-qua-trung-gi">15. Vốn, điểm dừng lỗ và lừa đảo: viết ra trước khi chạy, giao dịch chỉ qua trung gian</a></li></ol></li><li data-topic="0-đọc-thêm-5-ý-lớn-khác"><a href="#0-đọc-thêm-5-ý-lớn-khác">Đọc thêm: 5 ý lớn khác</a><ol><li data-card="fulfill-chỉ-lộ-năng-lực-thật-vào-mùa-cao-điểm"><a href="#fulfill-chỉ-lộ-năng-lực-thật-vào-mùa-cao-điểm">Fulfill chỉ lộ năng lực thật vào mùa cao điểm</a></li><li data-card="dropship-test-khoảng-100sản-phẩm-giá-ít-nhất-gấp-3-giá-nhập"><a href="#dropship-test-khoảng-100sản-phẩm-giá-ít-nhất-gấp-3-giá-nhập">Dropship: test khoảng 100$/sản phẩm, giá ít nhất gấp 3 giá nhập</a></li><li data-card="tiktok-ads-cần-khoảng-50-chuyển-đổinhóm-để-qua-learning-nhưng-phần-đông-chuyển-s"><a href="#tiktok-ads-cần-khoảng-50-chuyển-đổinhóm-để-qua-learning-nhưng-phần-đông-chuyển-s">TikTok Ads: cần khoảng 50 chuyển đổi/nhóm để qua learning, nhưng phần đông chuyển sang là hoà hoặc lỗ</a></li><li data-card="thuế-ở-việt-nam-chưa-có-câu-trả-lời-chuẩn-phải-hỏi-chi-cục-thuế"><a href="#thuế-ở-việt-nam-chưa-có-câu-trả-lời-chuẩn-phải-hỏi-chi-cục-thuế">Thuế ở Việt Nam: chưa có câu trả lời chuẩn, phải hỏi chi cục thuế</a></li><li data-card="thuê-design-ngoài-chỉ-cho-việc-clone-thử-510-mẫu-trước"><a href="#thuê-design-ngoài-chỉ-cho-việc-clone-thử-510-mẫu-trước">Thuê design ngoài: chỉ cho việc clone, thử 5–10 mẫu trước</a></li></ol></li></ol></li></ol></nav>
+<main><div class="chnav"><span></span><a href="index.html">☰ Mục lục 17 chương</a><a href="ch01.html">Chương 1 →</a></div><div class="group" id="chuong-0"><div class="ghead"><span class="gno">Chương 0</span><h1 class="gtitle">Insight đáng giá nhất: 15 điều cả server nói đi nói lại</h1></div><div class="glead"><p>Chương này gom 15 ý lớn nhất rút từ hơn 2.600 mục của 17 chương, ưu tiên ý có nhiều người nói, có con số thực chiến, có quy trình làm được ngay, hoặc là chỗ thành viên cãi nhau. Mỗi ý có bối cảnh, kết luận, số liệu (ghi rõ năm, vì số đổi theo thời gian), cách áp dụng và link tin gốc. Mọi con số là thành viên tự khai trong Discord, không phải số kiểm toán. Muốn đọc sâu, bấm link chương ở cuối mỗi ý.</p>
+<p><strong>Rút gọn chính</strong></p>
+<ul>
+<li>POD/dropship là trò chơi số lượng: khoảng 1/6 idea ra sale, 1–3/10 sản phẩm thắng. Ngân sách test phải tính cho vài trăm mẫu.</li>
+<li>Lãi ròng bình thường chỉ 10–20% doanh thu. ROAS (doanh thu chia chi phí quảng cáo) hoà vốn khoảng 1,7–2,0. Tính ngược từ giá vốn trước khi bật ads.</li>
+<li>Mọi tài nguyên (via, BM, tài khoản quảng cáo, GMC, acc sàn, cổng thanh toán) đều sẽ chết. Người sống lâu là người tách nhỏ và có dự phòng.</li>
+<li>Đừng tin một con số duy nhất: FB, Klaviyo, Helium10, ảnh khoe CPP đều lệch. Luôn có nguồn đối chiếu thứ hai.</li>
+<li>Viết sẵn vốn test, ngưỡng cắt và hạn dừng trước khi chạy; không nghỉ việc, không vay khi chưa có camp ổn.</li>
+</ul>
+<hr /></div><section class="topic" id="0-nhóm-a-sản-phẩm-và-con-số"><h2>Nhóm A: Sản phẩm và con số</h2><div class="card " id="1-tỉ-lệ-thắng-rất-thấp-pod-là-chơi-số-lượng-và-phải-có-vốn-gồng"><span class="tag">Mục 01</span><h3>1. Tỉ lệ thắng rất thấp: POD là chơi số lượng và phải có vốn gồng</h3><p>Người mới thường test 5–10 mẫu, chưa ra đơn là kết luận "ngách chết" hoặc "FB không chạy được". Cả server nhắc nhiều lần rằng tỉ lệ ra sale vốn thấp ở mọi kênh (FB ads, Google, Amazon, Reels), nên cách đo đúng là theo số mẫu đã test chứ không theo vài camp.</p>
+<p class="kl"><strong>Kết luận:</strong> Khoảng 1/6 idea ra sale là ổn; 2–3/10 sản phẩm thắng mới gọi là sản phẩm ngon. Lập kế hoạch test vài trăm mẫu, tách idea thành nguyên liệu để ra số lượng nhanh, và nếu vốn mỏng thì chọn kênh rẻ hơn thay vì gồng.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>03/2024 và 10/2024: 2–3/10 post thắng là sản phẩm ngon; khoảng 1/6 idea ra sale là mức ổn.</li>
+<li>Người bán Amazon: tỉ lệ thắng chỉ khoảng 1–3/10, làm lâu mới tăng dần; nên chọn sản phẩm có vòng đời dài.</li>
+<li>Seller FB ads (09–10/2023): test vài trăm đến khoảng 1.000 mẫu mới "hiểu"; có người gồng khoảng 600 triệu đồng mới ra camp thắng.</li>
+<li>"Scan" (đấu giá mua mẫu trên platform, 03/2024): mẫu về chỉ khoảng 20%, có người bỏ 300–400$ mới ra 1 sale.</li>
+<li>Cào sản phẩm đối thủ về chạy Google Shopping: chỉ 10–20% sản phẩm thật sự có sale.</li>
+<li>Reels (05/2023): dựng 30–50 page thì khoảng 10% được đề xuất; có người dựng 300 page mới chục page có kết quả.</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Đặt KPI theo số mẫu đã test mỗi tuần, không theo 1–2 sale.</li>
+<li>Tách idea thành 3 phần quote / hình / phong cách rồi ghép để ra nhiều mẫu nhanh (xem Chương 10).</li>
+<li>Vốn không đủ test vài trăm mẫu: đi free traffic, bán sàn ngách hẹp, hoặc đi làm thuê tích luỹ trước.</li>
+</ul>
+<p><small>Xem: <a href="ch10.html">Chương 10</a> · <a href="ch15.html">Chương 15</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1214843596201791488" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098872542946656336/1127824463619178496" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1152119711484624946" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1214426949389123624" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1099942340367491103/1122742076677832794" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1088007904407322644/1114853528855396462" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="2-khung-lãi-lỗ-của-pod-chạy-ads-giá-bằng-253-lần-giá-vốn-ads-3540-lãi-ròng-1020"><span class="tag">Mục 02</span><h3>2. Khung lãi lỗ của POD chạy ads: giá bằng 2,5–3 lần giá vốn, ads 35–40%, lãi ròng 10–20%</h3><p>Ảnh khoe doanh thu trong nhóm làm người mới nghĩ POD lãi 40–60%. Khi thành viên lâu năm mở bảng chi phí thật, lãi ròng thấp hơn nhiều, và tiền lãi thường nằm ở upsell (bán thêm món thứ hai) chứ không ở đơn lẻ.</p>
+<p class="kl"><strong>Kết luận:</strong> Định giá bằng giá vốn (gồm ship) × 2,5–3. Chi phí thường là giá vốn 30–40%, quảng cáo 35–40%, cổng thanh toán/hoàn tiền/linh tinh 6–15%, còn lại 10–20% là lãi ròng. ROAS hoà vốn khoảng 1,7–2,0; dưới 2 là dễ lỗ khi đã cộng đủ phí.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>Định giá (2023–2024): base × 2,5–3; base trên 20$ thì hạ hệ số còn × 2,4–2,5 và bù bằng "mua 2 giảm tự động"; lãi dưới 15$/sản phẩm là quá mỏng để chạy ads.</li>
+<li>Lãi ròng 10–20% là bình thường, 5% là rất mỏng; con số 40–60% chỉ gặp ở store nhỏ ít ads. Một người báo lãi ròng 2025 còn khoảng 12% (trước đó 25%).</li>
+<li>Mùa BFCM/Q4 (cuối tháng 11 đến Giáng sinh): CPM (giá 1.000 lượt hiển thị), CPC tăng 2–5 lần; người chạy tốt hoà vốn ở ROAS khoảng 1,7.</li>
+<li>Thuê hạ tầng ăn lãi: thuê cổng PayPal thực tế 8–10% (03/2024), Stripe khoảng 7,5% (09/2024); một người cộng tổng phí thuê cổng + PayPal + dispute ra khoảng 23% doanh thu.</li>
+<li>Test giá (11/2023): hoodie 39,99 / 44,99 / 49,99$ và áo 32,99 / 39,99$ cho CR (tỉ lệ chuyển đổi) như nhau; "bán rẻ từ đầu" thì sau khó nâng giá.</li>
+<li>Đơn 1 sản phẩm thường chỉ hoà vốn; upsell nâng giá trị đơn khoảng 1,3–1,5 lần; phí custom khoảng 3$ thì ổn, từ 5$ làm CR rơi.</li>
+<li>3D (in tràn) lãi 40–50$/sản phẩm so với 15–17$ của 2D (in phẳng), đổi lại ship khoảng 3 tuần và hết trend là chết (đầu 2024).</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Trước khi lên camp, tính: giá bán − base − ship − phí cổng 6–15% − ads dự kiến. Còn dưới 10% thì tăng giá hoặc thêm upsell.</li>
+<li>Tự tính ROAS hoà vốn của store mình rồi mới đặt ngưỡng tắt camp, không dùng mốc của người khác.</li>
+<li>Đo lãi theo tuần/tháng; một ngày lỗ không kết luận được.</li>
+</ul>
+<p><small>Xem: <a href="ch04.html">Chương 4</a> · <a href="ch10.html">Chương 10</a> · <a href="ch14.html">Chương 14</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1099194029473804378/1219481193662124052" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1215498492500381717" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1268461168242987042" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1174360315039854672" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1222366417261953205" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1213313160149213236" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1088007904407322644/1138662740022526084" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1176082315554861056" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1201351403499683901" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="3-số-của-công-cụ-luôn-lệch-đối-chiếu-bằng-nguồn-thứ-hai-trước-khi-tắt-hay-scale"><span class="tag">Mục 03</span><h3>3. Số của công cụ luôn lệch: đối chiếu bằng nguồn thứ hai trước khi tắt hay scale</h3><p>Nhiều quyết định sai đến từ tin một con số: dashboard FB, doanh thu email của Klaviyo, search volume của Helium10, hay ảnh khoe CPP (chi phí ra 1 đơn) trong nhóm. Ý này lặp lại ở ít nhất 10 mục thuộc 6 chương.</p>
+<p class="kl"><strong>Kết luận:</strong> Mỗi chỉ số quan trọng cần một nguồn đối chiếu (GA4 last-click, coupon riêng, số đơn trên store, P&amp;L tự dựng). Tool spy dùng để lấy ý tưởng, không dùng để chứng minh sản phẩm bán được.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>FB báo thiếu khoảng 70–80% đơn là chuyện bình thường; đừng tắt camp theo số trong ngày.</li>
+<li>Klaviyo (tool email marketing) tính đơn trong 5 ngày sau khi mở/click nên doanh thu email bị thổi (01/2024); mức email đóng góp được kể rất lệch: 45% (11/2023) so với chỉ cộng thêm khoảng 25% (09/2024); làm tốt thường 15–20%, tự dựng flow cơ bản 8–10%.</li>
+<li>Helium10 (tool nghiên cứu Amazon): search volume bị khống 50–60% so với số của Amazon, nhưng ước lượng sale khá sát (85–90%).</li>
+<li>Tool spy quảng cáo chỉ thấy khoảng 50–60% quảng cáo (11/2023).</li>
+<li>Bảng CPP rẻ thường là bảng đã lọc camp có sale: chạy 500 camp 1$/ngày mà 10 camp ra sale thì CPP thật vẫn là 50$ (09/2023).</li>
+<li>Kiểm ảnh khoe doanh thu: tự đặt 1 đơn đầu ngày, cuối ngày refund rồi so dashboard; hỏi rõ "All time" hay "Today".</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Dựng bảng đối chiếu hằng ngày: đơn trên store, số FB/Google báo, tiền về cổng.</li>
+<li>Đổi attribution window của Klaviyo về 1 ngày và dùng coupon riêng cho email.</li>
+<li>Thấy ảnh khoe số thì hỏi mốc thời gian, số đơn thật và lãi ròng, không hỏi CPP.</li>
+</ul>
+<p><small>Xem: <a href="ch12.html">Chương 12</a> · <a href="ch13.html">Chương 13</a> · <a href="ch17.html">Chương 17</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1237233853001891842" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1103517173705609407/1197808543382904842" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1176128205095190529" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1115055478536405002" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097423950960664666/1106174028932202497" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1179094614393753690" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1303304545903841311" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p>
+<hr /></div></div></section><section class="topic" id="0-nhóm-b-chạy-quảng-cáo"><h2>Nhóm B: Chạy quảng cáo</h2><div class="card " id="4-test-fb-ads-ngân-sách-nhỏ-quy-tắc-cắt-viết-sẵn-đánh-giá-theo-ngàytuần"><span class="tag">Mục 01</span><h3>4. Test FB ads: ngân sách nhỏ, quy tắc cắt viết sẵn, đánh giá theo ngày/tuần</h3><p>Câu hỏi hay gặp nhất ở kênh #fb-ads là "test bao nhiêu tiền thì tắt". Có hàng chục mục với hàng trăm con số khác nhau, nhưng phần đông hội tụ về một khung.</p>
+<p class="kl"><strong>Kết luận:</strong> Phần đông chốt khoảng 50$/mẫu (hoặc 10–15$/ngày nếu đã quen niche), chạy ít nhất 3–4 ngày. Quy tắc tắt hay gặp nhất: 10$ chưa có ATC (thêm vào giỏ) thì tắt. Cách tổng quát hơn: tiêu 1–2 lần AOV (giá trị đơn trung bình) hoặc 2 lần lãi 1 đơn mà không ra sale thì tắt. Một số người chỉ thăm dò 2–5$; số khác gồng tới 250$/mẫu.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>Một người mới bán POD (05/2023): 3$ không click thì tắt, 10$ không ATC thì tắt, 15$ không checkout thì tắt.</li>
+<li>Test nhiều mẫu cùng lúc: 5$/camp.</li>
+<li>Đánh giá gom 5–7 ngày và đối chiếu UTM/số đơn store, vì FB báo chậm và thiếu.</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Viết ngưỡng cắt theo AOV và lãi/đơn của mình ra giấy, hoặc đặt Rule tự động trong Ads Manager.</li>
+<li>Lên camp buổi tối, hẹn chạy sáng hôm sau theo giờ Mỹ.</li>
+<li>Vốn mỏng: rải nhiều mẫu nhỏ, mẫu nào có ATC mới tăng.</li>
+</ul>
+<p><small>Xem: <a href="ch04.html">Chương 4</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1099894670055714816" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097423950960664666/1099545939439538417" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1111502827941019658" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1105079840153022606" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097423950960664666/1104100362094391346" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="5-scale-fb-tăng-tối-đa-khoảng-20-mỗi-lần-từ-cuối-2023-chuyển-dần-sang-scale-ngan"><span class="tag">Mục 02</span><h3>5. Scale FB: tăng tối đa khoảng 20% mỗi lần; từ cuối 2023 chuyển dần sang scale ngang</h3><p>Camp ra đơn rồi, người mới hay nhân đôi ngân sách và camp gãy. Đây cũng là chỗ thành viên cãi nhau nhiều nhất: dup camp (nhân bản) hay tăng thẳng.</p>
+<p class="kl"><strong>Kết luận:</strong> Phần đông tăng không quá 20%/lần rồi chờ 2–3 ngày. Từ cuối 2023 nhiều người thấy tăng thẳng khó vượt khoảng 200$/camp nên chuyển sang scale ngang (nhiều camp 10–30$). Phe ngược lại (từ khoảng 09/2024, seller lớn) bỏ dup, mỗi sản phẩm 1 camp rồi tăng thẳng. Camp nhỏ thì dup để thử; camp lớn ổn định thì tăng từng nấc.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>Chia 80% ngân sách cho camp ổn định, 20% cho test.</li>
+<li>Seller kinh nghiệm dám tăng 100–200% khi CPP dưới 10$; người ít vốn tăng 20%.</li>
+<li>A+ (Advantage+ Shopping, camp FB tự tối ưu): chỉ dùng để scale ad đã ra đơn; 1 camp A+/tài khoản, đánh giá sau 3–5 ngày, hay "tịt" dần.</li>
+<li>Bid/cost cap (đặt giá thầu tối đa): chỉ dùng cho camp gốc đã hơn 20 sale (05/2024); nhiều người làm nửa năm rồi quay về auto vì tốn công.</li>
+<li>Thứ tự hay dùng: camp thường → CBO (ngân sách ở cấp chiến dịch) → cost cap → A+.</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Camp đang ngon: giữ nguyên, thêm camp nhỏ song song thay vì sửa camp gốc.</li>
+<li>Tăng ≤20%, cách 2–3 ngày; chỉ thêm bid cap khi tracking chuẩn.</li>
+</ul>
+<p><small>Xem: <a href="ch04.html">Chương 4</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1098982353315041360" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1099194315122679948/1162614597669359722" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1110930437477503106" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1105174218733264977" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1161123563361812590" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1152154374177570816" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1138300611826307092" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="6-google-shoppingpmax-gồng-lỗ-13-tháng-đi-search-standard-pmax-luôn-nuôi-gmc-dự-"><span class="tag">Mục 03</span><h3>6. Google Shopping/PMax: gồng lỗ 1–3 tháng, đi Search → Standard → PMax, luôn nuôi GMC dự phòng</h3><p>Google Ads được nhiều người chuyển sang khi FB khó, nhưng cách vào sai (cắm PMax ngay trên GMC mới) thường đốt tiền hoặc bị suspend GMC (Google Merchant Center, nơi đăng sản phẩm cho Shopping).</p>
+<p class="kl"><strong>Kết luận:</strong> Mỗi store chấp nhận gồng 2–3 tháng (hên thì 1 tháng) mới lãi. Tài khoản mới chạy Search trước, rồi Standard Shopping tới khoảng 30–50 conversion mới chuyển PMax. GMC sống ngắn nên mỗi tháng làm thêm 1 GMC dự phòng.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>PMax tài khoản mới đặt tROAS 200–300% (trên 300% thì cắn tiền chậm); GMC mới đặt 400–500% gần như không tiêu.</li>
+<li>Tăng ngân sách 20–30%/lần, cách 3–7 ngày; PMax tiêu gấp 2–5 lần ngân sách ngày là chuyện hay gặp, đánh giá theo 7–30 ngày.</li>
+<li>Google nên chiếm khoảng 30% tổng ngân sách ads; một seller 300–400$/ngày còn lời, đẩy lên 1–2k$/ngày thì lỗ (11/2024).</li>
+<li>Ads Google chiếm 40–45% doanh thu còn gồng được, trên 50% là lỗ (11/2023).</li>
+<li>GMC: một người ước khoảng 95% GMC mới bị suspend khi cắm ads; 10/2025 một người đăng ký 10 GMC chết cả 10. Kháng 3–6 lần không về thì dừng.</li>
+<li>POD trên Google tụt rõ từ 2024 sang 2025.</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Dựng GMC trên store thật (chính sách, about, review), đưa feed ít rồi tăng dần, chờ xanh mới link ads.</li>
+<li>Quy tắc cắt: khoảng 50$ cho mỗi sản phẩm không ra sale; tắt auto-apply recommendations.</li>
+</ul>
+<p><small>Xem: <a href="ch05.html">Chương 5</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1225624021089914965" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1229715430315135108" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1109064315031527466" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1179341296943497216" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1270274136396271636" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1222364089649725450" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1102081589388775531" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1406872662847918151" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1324266011066896464" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p>
+<hr /></div></div></section><section class="topic" id="0-nhóm-c-tài-khoản-và-dòng-tiền"><h2>Nhóm C: Tài khoản và dòng tiền</h2><div class="card " id="7-một-tài-khoản-một-ip-một-môi-trường-một-bank-cho-mọi-sàn"><span class="tag">Mục 01</span><h3>7. &quot;Một tài khoản = một IP = một môi trường = một bank&quot; cho mọi sàn</h3><p>Cả dàn tài khoản chết cùng một ngày là câu chuyện lặp lại ở Merch, KDP, Etsy và FB. Nguyên nhân gần như luôn là dùng chung hạ tầng hoặc đổi hạ tầng giữa chừng.</p>
+<p class="kl"><strong>Kết luận:</strong> Mỗi tài khoản một IP/proxy, một môi trường (VPS hoặc profile antidetect), một bank/thẻ. Tài khoản nhỏ dùng proxy + antidetect; tài khoản sinh tiền dùng VPS riêng. Tài khoản đang chạy tốt thì không đổi proxy, máy hay bank.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>Một người đổi proxy 5$ sang loại 2$ (02/2024) và mất cả dàn acc Merch trong 1 ngày.</li>
+<li>KDP (06/2025): tài khoản chạy proxy chết gấp khoảng 3 lần VPS.</li>
+<li>Etsy/Amazon: chung thẻ hoặc chung ví Payoneer/PingPong gần như chắc bị liên đới.</li>
+<li>Team Merch lớn làm ngược: 1 VPS 4GB RAM chạy 50 profile Chrome + 50 proxy datacenter (khoảng 1$/tháng/proxy). Có người nhốt 20–30 acc trên 1 VPS sống nhiều năm nhưng tự nhận là "canh bạc".</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Lập bảng: acc – proxy/IP – máy – bank – thông tin; mỗi acc đúng một dòng, không dùng lại.</li>
+<li>Sau khi buộc phải đổi proxy, để acc "yên" 3–7 ngày, không đổi bank hay mật khẩu.</li>
+</ul>
+<p><small>Xem: <a href="ch02.html">Chương 2</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1104809428445827203" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1105497434303496213" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1106136547352395837/1119642001315467385" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097473437921976351/1106859561199091744" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1105846495833505863" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="8-tài-nguyên-fb-thế-nào-cũng-chết-tách-bm-theo-vai-có-dự-phòng-đợi-hết-đợt-quét-"><span class="tag">Mục 02</span><h3>8. Tài nguyên FB thế nào cũng chết: tách BM theo vai, có dự phòng, đợi hết đợt quét mới kháng</h3><p>Via (tài khoản FB cá nhân dùng chạy ads), BM (Business Manager) và TKQC (tài khoản quảng cáo) bị khoá, hold tiền hoặc dính lỗi 792 (lỗi thanh toán) là chuyện hằng tuần ở kênh #fb-ads.</p>
+<p class="kl"><strong>Kết luận:</strong> Tách BM giữ page, BM giữ pixel và BM chạy ads, mỗi BM ít nhất 2 admin, luôn có vài tài nguyên dự phòng. Khi FB đang quét diện rộng thì không kháng ngay (dễ bị khoá vĩnh viễn), đợi hết đợt. Thẻ, via và quốc gia TKQC phải khớp nhau để tránh hold/792.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>Các đợt quét được ghi nhận: 31/05/2023, 09/2023, 03/2024, 06/2024, 09/2024, 10/2024, sau Tết 2025. Nên chuẩn bị dự phòng từ tháng 5–6 hằng năm.</li>
+<li>Bị trừ khoảng 1$ khi add thẻ là tiền xác minh; từ 50k đồng trở lên là hold. Hold nhẹ ở ngưỡng đầu thì chạy tiếp; hold lặp ở nhiều ngưỡng thì bỏ tài khoản.</li>
+<li>Thẻ Payoneer hoàn lại tiền hold kể cả khi TKQC chết; với một loại thẻ khác có người mất khoảng 6.000$ (cuối 2023–2024).</li>
+<li>Quy mô nhỏ có người chọn ngược lại: 1 via + 1 BM, không dự phòng, chết thì mua lại.</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Checklist tối thiểu: 1 BM page, 1 BM pixel (kèm pixel dự phòng), 1 BM ads, 2 admin/BM, 2–3 via dự phòng.</li>
+<li>Add thẻ vào BM trước, tạo TKQC sau, giãn cách các bước; không ép quá 5–6 TKQC trên một thẻ.</li>
+</ul>
+<p><small>Xem: <a href="ch02.html">Chương 2</a> · <a href="ch03.html">Chương 3</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1098518721410105364" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1113373519020044410" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1105786333575778424" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1100974258521391204" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1141585334308716605" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1143369159351205979" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="9-cổng-thanh-toán-cần-cả-paypal-lẫn-cổng-thẻ-và-đừng-để-tiền-nằm-trong-cổng"><span class="tag">Mục 03</span><h3>9. Cổng thanh toán: cần cả PayPal lẫn cổng thẻ, và đừng để tiền nằm trong cổng</h3><p>Store bán khách Mỹ thu tiền qua PayPal và cổng thẻ (Stripe, Shopify Payments). Hai lỗi đắt nhất: thiếu một cổng (mất khách ở bước thanh toán) và để số dư lớn trong cổng (bị giữ khi dính kiện hoặc dispute).</p>
+<p class="kl"><strong>Kết luận:</strong> Luôn có 1 PayPal Business + 1 cổng thẻ; thiếu một trong hai, CR tụt khoảng 10–30%. Rút tiền khi số dư chạm 1–2k$. Giữ tỉ lệ dispute (khách khiếu nại qua ngân hàng/PayPal) dưới 1%.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>Seller ShopBase chỉ gắn PayPal: tỉ lệ checkout → mua rớt từ khoảng 50% xuống 23–24% (10/2023).</li>
+<li>PayPal mới bị giữ tiền 21 ngày; cần vốn sống 3–6 tháng. Phí PayPal niêm yết 4,4% + 0,3$ nhưng thực tế 6–7%.</li>
+<li>Bị kiện TM/IP (thương hiệu/bản quyền): bên kiện đòi theo số dư; deal thường mất khoảng 1–2k$ khi số dư dưới 2–3k$. Đội kiện gom 200–300 store một lần, chỉ cần ảnh chụp thanh toán thành công (11/2024).</li>
+<li>Ngưỡng dispute: dưới 1% an toàn, trên 1% bị xếp hạng xấu, trên 3% nguy hiểm (06/2024).</li>
+<li>Shopify Payments: đừng gắn vào store chưa có đơn; chạy PayPal ra vài đơn đã giao rồi mới đăng ký (kiểm gắt hơn từ khoảng 04/2024).</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Mỗi domain một cổng; tách cổng cho hàng có rủi ro TM với store sạch.</li>
+<li>Tên sao kê khớp tên shop, ghi rõ thời gian ship, gửi email tracking để giảm dispute; đơn giá thấp thì hoàn tiền sớm rẻ hơn cãi.</li>
+<li>Tính phí cổng 6–7% vào giá vốn; không đổi cổng giữa mùa sale.</li>
+</ul>
+<p><small>Xem: <a href="ch03.html">Chương 3</a> · <a href="ch10.html">Chương 10</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1098965185647095849" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097473511955640350/1164377034013823099" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1193038403546128484" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1088007904407322644/1118857723644227713" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1214475614376173588" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1318748270138491002" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1273837418784620548" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1261143117420040222" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="10-hàng-tm-ra-sale-nhanh-nhưng-là-canh-bạc-vào-cổng-thanh-toán"><span class="tag">Mục 04</span><h3>10. Hàng TM ra sale nhanh nhưng là canh bạc vào cổng thanh toán</h3><p>Hàng TM (dùng logo, tên đội thể thao, nhân vật có bản quyền) luôn bán dễ hơn hàng "sạch". Đây là chỗ cộng đồng chia hai phe rõ nhất.</p>
+<p class="kl"><strong>Kết luận:</strong> Phe sạch làm lâu dài và bán lại được brand; phe TM chỉ làm để kiếm vốn nhanh rồi rút, tách riêng tài khoản và cổng. Người mới nên bán sạch. Nếu làm TM thì coi domain, cổng, BM là đồ dùng một lần.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>Chuỗi điển hình (01/2025): PayPal bị limit → 7–10 ngày sau có đơn kiện → ads và GMC chết theo.</li>
+<li>Kiện thẳng vào cổng thì tiền bị giữ 180 ngày (lời một seller TM, 2023, chưa kiểm).</li>
+<li>Deal trực tiếp khoảng 2k$ với một đội kiện thì tài khoản được nhả trong 10–15 ngày; nhiều mail doạ kiện là giả, phải kiểm tên miền người gửi.</li>
+<li>Sport/logo: giữ số dư PayPal dưới khoảng 200$; một seller vẫn giữ được store NFL ba năm (ý trái chiều).</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Tra USPTO (cơ sở dữ liệu thương hiệu Mỹ) trước khi up; tra xong chỉ biết "đã đăng ký chưa", không biết có bị kiện không.</li>
+<li>Làm TM thì có sẵn cổng dự phòng và ngân sách deal; trích khoảng 20% doanh thu mỗi camp làm quỹ rủi ro.</li>
+</ul>
+<p><small>Xem: <a href="ch10.html">Chương 10</a> · <a href="ch17.html">Chương 17</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1097423950960664666/1112711295041556490" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1177536132033036408" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1219446277465440456" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1195217498480595026" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1103712453445038090/1103712485225287710" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p>
+<hr /></div></div></section><section class="topic" id="0-nhóm-d-sàn-etsy-và-amazon"><h2>Nhóm D: Sàn Etsy và Amazon</h2><div class="card " id="11-etsy-đơn-có-ads-gần-hoà-vốn-lãi-nằm-ở-đơn-organic-digital-13-chạy-ads-gần-như"><span class="tag">Mục 01</span><h3>11. Etsy: đơn có ads gần hoà vốn, lãi nằm ở đơn organic; digital 1–3$ chạy ads gần như chắc lỗ</h3><p>Etsy Ads (quảng cáo trong sàn) và phí sàn ăn phần lớn biên lãi. Nhiều người mới bán file digital rẻ để có sale nhanh rồi bật ads và lỗ mà không hiểu vì sao.</p>
+<p class="kl"><strong>Kết luận:</strong> Giữ ads dưới khoảng 15% doanh thu thì lãi ròng còn 25–40%. Tiền lãi đến từ đơn organic (không qua ads). Digital 1–3$ chỉ dùng để nuôi tài khoản và lấy review, không chạy ads. Việc giữ ads 1–5$/ngày hay tắt hẳn vẫn còn hai phe: một phe giữ để giữ hạng, phe kia thấy tắt vài ngày đơn organic vẫn về.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>09/2023: đơn có ads = base 50% + ads 47% + phí 14% → lỗ 11%/đơn; đơn không ads lãi 36%. Cứ 3 đơn ads cần 1 đơn organic để hoà vốn.</li>
+<li>Offsite Ads (Etsy chạy quảng cáo ngoài sàn): đơn 58$ bị thu hơn 16$ phí, tức thêm 15% (09/2023).</li>
+<li>Một tháng ads (05–06/2023): 218 đơn, doanh thu 10.050$, chi ads 5.134$ (khoảng 50%).</li>
+<li>PNG custom giá 2$ (02–03/2023): khoảng 100 sale/tuần nhưng ads 20–25$/ngày vẫn lỗ khoảng 200k đồng/ngày vì phí.</li>
+<li>Ngưỡng tắt một listing chạy ads: phổ biến 5–10$ chi tiêu không ra đơn, bằng khoảng lãi 1 sản phẩm.</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Trước khi bật ads: base + khoảng 14% phí + ads dự kiến (+15% nếu dính offsite) phải còn lãi.</li>
+<li>Theo dõi tỉ lệ đơn organic/đơn ads; lỗ thì tăng giá hoặc giảm ads, không tăng ngân sách.</li>
+</ul>
+<p><small>Xem: <a href="ch06.html">Chương 6</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1097473308208930856/1155146349289934949" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097473308208930856/1102814346872098845" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097473308208930856/1149172468687327342" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097473308208930856/1124544182778871839" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100115405747527710/1100599077101641738" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097473308208930856/1128534728945975317" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097473308208930856/1112935576769941524" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="12-tài-khoản-etsy-chết-nhiều-nhất-ở-sale-đầu-và-các-mốc-1020-sale"><span class="tag">Mục 02</span><h3>12. Tài khoản Etsy chết nhiều nhất ở sale đầu và các mốc 10–20 sale</h3><p>Hơn 10 mục ở chương Etsy xoay quanh việc tài khoản bị suspend (khoá). Mốc "an toàn" dịch lên theo từng năm.</p>
+<p class="kl"><strong>Kết luận:</strong> Sale đầu chờ 24–48 giờ mới fulfill (đẩy đơn đi in); nuôi bằng 1 loại sản phẩm đơn giản tới 10–20 sale mới thêm POD; không tự mua hay nhờ người quen mua; luôn có tài khoản dự phòng.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>2022 qua 20–30 sale là ổn; 05–06/2023 nhiều người nói phải khoảng 100; có tài khoản 150, 500, thậm chí 1.500 sale vẫn bị khoá.</li>
+<li>Đêm 23/06/2023 một người báo mất 8 tài khoản khoảng 100 sale (thông tin Mỹ).</li>
+<li>Nhờ người thân ở Canada mua sale đầu thì tài khoản bay (06/2023).</li>
+<li>Tỉ lệ sống của tài khoản thông tin Việt dao động theo đợt, từ dưới 15% tới khoảng 60%; đợt quét tập trung quanh tháng 6, 8, 11 (2023) và 03/2024, 08–09/2024 (bắt selfie/hộ chiếu).</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Tài khoản mới: 1 listing/ngày, 1 loại sản phẩm; không chạy ads hay fulfill nhanh trước các mốc.</li>
+<li>Tách thông tin, bank, IP cho từng tài khoản; làm thừa tài khoản dự phòng.</li>
+</ul>
+<p><small>Xem: <a href="ch06.html">Chương 6</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1097473308208930856/1121379809419853865" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097473308208930856/1122719897315709018" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100115405747527710/1122697849356955648" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="13-merch-by-amazon-20252026-deal-tự-động-cắt-lãi-giá-nền-từ-1699-giá-tài-khoản-t"><span class="tag">Mục 03</span><h3>13. Merch by Amazon 2025–2026: deal tự động cắt lãi, giá nền từ 16,99$, giá tài khoản tăng khoảng 5 lần</h3><p>Merch by Amazon (Amazon in áo theo design, người bán nhận royalty) là kênh lớn nhất của server (#amazon-merch hơn 130.000 tin). Từ 2025, Amazon tự giảm giá (deal) và đổi cách tính royalty nên nhiều mẹo cũ hết đúng.</p>
+<p class="kl"><strong>Kết luận:</strong> Tính lãi theo royalty sau deal, không theo giá niêm yết; đặt giá từ 16,99$ (phổ biến 19,99–21,99$). Mẹo cũ "hạ 13,38$ kéo rank rồi tăng giá" (2023–2024) phần lớn đã bỏ. Mua tài khoản thì mua dần, qua trung gian, vì giá đã tăng mạnh.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>06/2025: áo 18,99$ đang bán chục sale/ngày bị giảm về 16,14$, còn 1–2 sale/ngày, lãi khoảng 2$/áo; một seller tính thu nhập tháng từ 5k$ còn 2,5k$.</li>
+<li>10/2025: deal 30–44%, có áo lãi 0$ hoặc âm.</li>
+<li>Từ 01/06/2026: hạng Creator &lt; Plus (×2) &lt; Premium (×2,16); Plus cần ≥15% số áo bán từ nguồn ngoài organic, Premium ≥35%. Giá 19,99$ ở hạng Premium ra khoảng 5,28$/áo.</li>
+<li>Giá tài khoản T10 (hạng 10 design): khoảng 1,2–1,5 triệu đồng (04–05/2023) → khoảng 3 triệu (12/2023) → 4,5–5 triệu (02/2025) → khoảng 6 triệu (10/2025). Tự đăng ký tỉ lệ duyệt chỉ 1–5%.</li>
+<li>Tiền về: mail báo thanh toán thường chiều ngày 20; tài khoản chết trước mail đó thường mất tiền tháng đó. Các đợt quét hay rơi quanh ngày 15–21.</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Đổi hoặc thêm bank trước khoảng ngày 15; rút ngay khi có mail thanh toán, không dồn nhiều kỳ.</li>
+<li>Tính thời gian hoàn vốn với lãi mỗi áo hiện nay trước khi mua tài khoản đắt.</li>
+<li>Nhận tài khoản mua về: đổi mail, mật khẩu, khôi phục, 2FA ngay trong ngày để không bị người bán lấy lại.</li>
+</ul>
+<p><small>Xem: <a href="ch07.html">Chương 7</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1384547898053759017" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1101406568400048158" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1511365266804572337" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1382863305932013689" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1197806849009930350" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1190849404710699129" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1341231687044042853" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1137625247001104434" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p>
+<hr /></div></div></section><section class="topic" id="0-nhóm-e-chiến-lược-và-rủi-ro"><h2>Nhóm E: Chiến lược và rủi ro</h2><div class="card " id="14-free-traffic-không-miễn-phí-36-tháng-mới-có-sale-cr-chỉ-012"><span class="tag">Mục 01</span><h3>14. &quot;Free traffic&quot; không miễn phí: 3–6 tháng mới có sale, CR chỉ 0,1–2%</h3><p>SEO, page Reels, group Facebook, Pinterest được nhiều người chọn khi ít vốn. Số liệu thực tế trong server cho thấy đây là kênh tốn thời gian và rủi ro không kém ads.</p>
+<p class="kl"><strong>Kết luận:</strong> Chỉ làm free traffic khi có nguồn thu khác sống được 6–12 tháng. Dùng page/Reels để kéo người vào group rồi bán bằng kênh khác; đặt mức lỗ tối đa (kể cả thời gian) cho cả dự án.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>SEO: 3–6 tháng đầu gần như không có sale; nhiều người nói 5–7 tháng, vài người 6–12 tháng (2023).</li>
+<li>CR free traffic thường 0,1–2%; 1,5–2% chỉ khi tệp group/IG đúng ngách; từ 04/2024 nhiều người báo sale giảm.</li>
+<li>Một mạng lưới khoảng 200 site SEO: 11/2022 mất khoảng 100 site, 03/2023 còn khoảng 40 site sau các đợt update của Google.</li>
+<li>Từ khoá top 1 (khoảng 2,9k lượt tìm/tháng): chỉ khoảng 5 đơn/tháng, lãi khoảng 200$.</li>
+<li>Reach (lượt tiếp cận) group cao hơn page nhiều (05/2023: page 2–5%, group 30–40%); link trong reel bị bóp reach nên để ở comment.</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Người mới ít vốn: thử affiliate hoặc social trước, không vừa học SEO vừa làm sản phẩm.</li>
+<li>Tách content kéo traffic với content bán hàng.</li>
+</ul>
+<p><small>Xem: <a href="ch12.html">Chương 12</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1097423950960664666/1098995631097393162" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097423950960664666/1110058410755494028" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1099942340367491103/1107247514027036772" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1103524908547444848/1104683868046508144" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1104309382822498344/1105124399566299217" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card k-bad" id="15-vốn-điểm-dừng-lỗ-và-lừa-đảo-viết-ra-trước-khi-chạy-giao-dịch-chỉ-qua-trung-gi"><span class="tag">Mục 02 · Cảnh báo</span><h3>15. Vốn, điểm dừng lỗ và lừa đảo: viết ra trước khi chạy, giao dịch chỉ qua trung gian</h3><p>Hai cách mất tiền phổ biến nhất trong server là gồng không có điểm dừng, và trả tiền trước cho khoá học, tài khoản, cổng thuê trong cộng đồng.</p>
+<p class="kl"><strong>Kết luận:</strong> Về vốn có hai phe: vốn nhỏ thì "có bao nhiêu làm bấy nhiêu" (ưu tiên free traffic, bán sàn ngách hẹp), còn seller FB ads lâu năm nói cần 10–20k$ để gồng. Hai phe cùng thống nhất: tách tiền học phí khỏi tiền sống, không vay, không nghỉ việc khi thu nhập từ nghề chưa đạt khoảng 80% lương. Về lừa đảo: "trả trước, không hold, không dispute, không qua trung gian, bằng chứng chỉ là ảnh chụp" là dấu hiệu chung.</p>
+<p><strong>Số liệu thực chiến</strong></p>
+<ul>
+<li>Vốn = số tiền chịu bỏ mỗi tháng × 12, chạy ít nhất 1 năm (08/2023); đặt điểm dừng bằng số và hạn, ví dụ 50–100 triệu đồng trong 3–6 tháng.</li>
+<li>Một store FB ads (2024) lên gần 100k$ doanh thu sau khoảng 4 tháng nhưng có lúc âm gần 8k$ trước khi hoà vốn.</li>
+<li>Vốn khoảng 1.000$: bán sàn, ngách cực nhỏ, mục tiêu là sale đầu; đừng chạy FB ads cho ngách personalized thú cưng (06/2023).</li>
+<li>Khoá học: nhiều người kể mất 3–50 triệu đồng cho khoá chỉ có video cơ bản; giá khoá lệch từ 189 nghìn tới khoảng 60 triệu, giá cao không chứng minh chất lượng (2023).</li>
+<li>Dịch vụ kháng GMC "tiền trước, không hoàn" 5–10k$ bị nhiều người báo mất tiền (2025). Bị lừa rồi mà có người nhắn "thu hồi tiền" thường là lần lừa thứ hai (có người mất thêm 117 triệu, 05/2024).</li>
+</ul>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Trước camp đầu tiên, viết ra: vốn test, mức lỗ tối đa, hạn thời gian, điều kiện dừng.</li>
+<li>Giao dịch tài khoản/cổng chỉ qua trung gian đã xác minh; treo tiền đủ ngày bảo hành; mua thử ít trước.</li>
+<li>Trước khi mua khoá: hỏi người dạy có tự làm đúng ngách không, có hỗ trợ không, nội dung có sẵn miễn phí không.</li>
+</ul>
+<p><small>Xem: <a href="ch15.html">Chương 15</a> · <a href="ch17.html">Chương 17</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1097423950960664666/1098797156107812864" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1118103699559038976/1118502471967457350" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1088007904407322644/1105744615090434099" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1265854504159547487" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1088007904407322644/1124295674335330435" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097423950960664666/1098678198407020674" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097473308208930856/1121289465390977075" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1100833820305014794/1330032108596363298" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1244844808883671062" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p>
+<hr /></div></div></section><section class="topic" id="0-đọc-thêm-5-ý-lớn-khác"><h2>Đọc thêm: 5 ý lớn khác</h2><div class="card " id="fulfill-chỉ-lộ-năng-lực-thật-vào-mùa-cao-điểm"><span class="tag">Mục 01</span><h3>Fulfill chỉ lộ năng lực thật vào mùa cao điểm</h3><p>Thiệt hại khi nhà in quá tải (cổng thanh toán, ads) do seller gánh; nhà in chỉ hoàn tiền fulfill.</p>
+<p class="kl"><strong>Kết luận:</strong> Đặt thử 1–2 đơn mỗi sản phẩm, có ít nhất 2 nhà in, báo trước sản lượng trước mùa, không hứa giao 2 ngày (mùa cao điểm 5–7 ngày; đặt đến nhận khoảng 12 ngày là chấp nhận được, 2023). Một seller kể nhà in nhận 500 đơn khoảng 50$/đơn, gần 3 tháng không ship nổi.</p>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Ghi ngày giao dự kiến trên trang sản phẩm; chốt cut-off (hạn chót đặt kịp giao) theo thời gian giao thật của xưởng.</li>
+</ul>
+<p><small>Xem: <a href="ch11.html">Chương 11</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1088007904407322644/1133240890526269520" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1088007904407322644/1116902779684921384" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="dropship-test-khoảng-100sản-phẩm-giá-ít-nhất-gấp-3-giá-nhập"><span class="tag">Mục 02</span><h3>Dropship: test khoảng 100$/sản phẩm, giá ít nhất gấp 3 giá nhập</h3><p>Người mới làm dropship hay test lan man không có ngưỡng.</p>
+<p class="kl"><strong>Kết luận:</strong> Ngân sách test cố định khoảng 100$/sản phẩm; giá bán ≥ 3 lần giá nhập (dưới 5$ thì × 3–4). Tỉ lệ checkout → mua 25–30% là ổn, 50–60% là đẹp; 17% là thấp (05/2024). Một team FB ads cần test 150–200 sản phẩm mới ra 1 sản phẩm thắng.</p>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Chẩn đoán theo tầng: không ATC → sản phẩm/traffic/giao diện; có ATC không checkout → giỏ/ship; có checkout không ra đơn → phí ship/cổng/độ tin cậy.</li>
+</ul>
+<p><small>Xem: <a href="ch09.html">Chương 9</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1097423950960664666/1098819019353628793" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1098079524106797156/1215513997839962193" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1088007904407322644/1154952260367953941" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="tiktok-ads-cần-khoảng-50-chuyển-đổinhóm-để-qua-learning-nhưng-phần-đông-chuyển-s"><span class="tag">Mục 03</span><h3>TikTok Ads: cần khoảng 50 chuyển đổi/nhóm để qua learning, nhưng phần đông chuyển sang là hoà hoặc lỗ</h3><p class="kl"><strong>Kết luận:</strong> Theo đại diện một agency TikTok (05/2023), qua giai đoạn học máy khi đạt 50 chuyển đổi, ngân sách ngày bằng 30–50 lần CPA bid; hướng dẫn khác nói khoảng 20 lần là đủ. Lời kể thực tế 2023–2025: video 4 triệu tim chỉ ra 12 đơn; nhiều người "FB chính, TikTok lỗ" vì tiền về chậm và tốn nhân sự.</p>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Chỉ sang TikTok khi sản phẩm đã có chỉ số tốt trên FB; hỏi trước tiền về sau bao lâu và có bị giữ không.</li>
+</ul>
+<p><small>Xem: <a href="ch08.html">Chương 8</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1099194315122679948/1105664272152932392" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1097423950960664666/1147361681798860863" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="thuế-ở-việt-nam-chưa-có-câu-trả-lời-chuẩn-phải-hỏi-chi-cục-thuế"><span class="tag">Mục 04</span><h3>Thuế ở Việt Nam: chưa có câu trả lời chuẩn, phải hỏi chi cục thuế</h3><p class="kl"><strong>Kết luận:</strong> Phần đông (2023–2025) bán hàng vật lý/POD khai nhóm buôn bán khoảng 1,5% doanh thu; một nhóm khác nói tiền nước ngoài về bị coi là dịch vụ nên 7%. Ngưỡng chịu thuế đổi theo năm (500 triệu → 1 tỷ/năm, 2026). Tài khoản Merch/KDP thông tin Việt không có EIN (mã số thuế Mỹ) bị Amazon giữ 30%; tự xin EIN miễn phí thì về 0% sau khoảng 2 tuần.</p>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Lập 1 tài khoản bank chỉ nhận tiền rút từ Payoneer/PingPong, rút bao nhiêu khai bấy nhiêu, giữ lịch sử.</li>
+</ul>
+<p><small>Xem: <a href="ch14.html">Chương 14</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1168503494966267914" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1489418235853017178" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1101351762184650785" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div><div class="card " id="thuê-design-ngoài-chỉ-cho-việc-clone-thử-510-mẫu-trước"><span class="tag">Mục 05</span><h3>Thuê design ngoài: chỉ cho việc clone, thử 5–10 mẫu trước</h3><p class="kl"><strong>Kết luận:</strong> Phần đông chỉ thuê ngoài clone (làm lại mẫu có sẵn); redesign, mẫu mới, idea và từ khoá chính tự giữ. Giá 2023: clone 30–50k đồng/mẫu, redesign 50–100k; dưới 30k/mẫu hay làm ẩu; gói "cam kết ra đơn" bị chê nhiều. Một designer làm khoảng 30 mẫu clone hoặc 15–20 mẫu redesign/ngày.</p>
+<div class="ad"><p><strong>Áp dụng thế nào</strong></p>
+<ul>
+<li>Mua gói nhỏ 5–10 mẫu, đòi file PSD + font, kiểm logo/chính tả trước khi chạy.</li>
+</ul>
+<p><small>Xem: <a href="ch10.html">Chương 10</a> · Nguồn: <a href="https://discord.com/channels/1088002374662111275/1097473437921976351/1224417245594390728" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1099194029473804378/1112784305983340654" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a> · <a href="https://discord.com/channels/1088002374662111275/1101337750541709322/1270223345283108975" target="_blank" rel="noopener noreferrer"><span class="og">tin gốc ↗</span></a></small></p></div></div></section></div><p class="none" id="none" hidden>Không có mục nào khớp từ khoá.</p><div class="chnav"><span></span><a href="index.html">☰ Mục lục 17 chương</a><a href="ch01.html">Chương 1 →</a></div></main></div>
+<button id="top" type="button" hidden>↑ Lên đầu</button>
+<dialog id="zoom"><img alt=""><p></p></dialog>
+<script>
+const q=document.getElementById('q'),none=document.getElementById('none'),cnt=document.getElementById('cnt');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const secs=[...document.querySelectorAll('.topic')].map(s=>({el:s,txt:norm(s.querySelector('h2')?.textContent||''),
+  cards:[...s.querySelectorAll(':scope > .card')].map(c=>({el:c,txt:norm(c.textContent),nav:document.querySelector(`nav li[data-card="${c.id}"]`)})),
+  own:norm(s.textContent),nav:document.querySelector(`nav li[data-topic="${s.id}"]`)}));
+let t;q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(run,180)});
+function run(){
+  const k=norm(q.value.trim());let shown=0;
+  secs.forEach(s=>{
+    let hit;
+    if(!k){hit=true;s.cards.forEach(c=>{c.el.hidden=false;if(c.nav)c.nav.hidden=false})}
+    else if(s.cards.length&&!s.el.classList.contains('intro')){
+      const th=s.txt.includes(k);let n=0;
+      s.cards.forEach(c=>{const h=th||c.txt.includes(k);c.el.hidden=!h;if(c.nav)c.nav.hidden=!h;if(h)n++});
+      hit=n>0;shown+=th?s.cards.length:n;
+    }else{hit=s.own.includes(k);if(hit)shown++}
+    s.el.hidden=!hit;if(s.nav)s.nav.hidden=!hit;
+    if(s.nav)s.nav.classList.toggle('open',!!k&&hit);
+  });
+  document.querySelectorAll('.group').forEach(g=>{const v=!!g.querySelector('.topic:not([hidden])');g.hidden=!v;const n=document.querySelector(`nav li[data-group="${g.id}"]`);if(n)n.hidden=!v});
+  none.hidden=!k||shown>0;cnt.textContent=k?`${shown} mục khớp`:'';
+}
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+const links=[...document.querySelectorAll('nav li[data-topic] > a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!q.value)links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);a.parentElement.classList.toggle('open',on);if(on){const n=a.closest('nav');if(n&&n.scrollHeight>n.clientHeight+1&&getComputedStyle(n).overflowY!='visible')n.scrollTop+=a.getBoundingClientRect().top-n.getBoundingClientRect().top-n.clientHeight/2}})}),{rootMargin:'0px 0px -70% 0px'});
+secs.forEach(s=>io.observe(s.el));
+const topBtn=document.getElementById('top');topBtn.onclick=()=>scrollTo({top:0});
+addEventListener('scroll',()=>{topBtn.hidden=scrollY<800},{passive:true});
+const dz=document.getElementById('zoom'),zi=dz.querySelector('img'),zc=dz.querySelector('p');
+document.querySelector('main').addEventListener('click',e=>{const i=e.target.closest('img');if(!i)return;zi.src=i.src;zi.alt=i.alt;zc.textContent=i.alt;dz.showModal()});
+dz.addEventListener('click',()=>dz.close());
+</script></body></html>
